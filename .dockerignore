@@ -4,6 +4,19 @@
 # Ignore everything first
 *
 
+# === Full source tree (needed for Railpack / pnpm workspace builds) ===
+!packages
+!packages/**
+!patches
+!patches/**
+!scripts
+!scripts/**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig*.json
+!.npmrc
+
 # === n8n main image (docker/images/n8n/Dockerfile) ===
 !compiled
 !compiled/**
@@ -13,10 +26,6 @@
 !dist
 !dist/task-runner-javascript
 !dist/task-runner-javascript/**
-!packages
-!packages/@n8n
-!packages/@n8n/task-runner-python
-!packages/@n8n/task-runner-python/**
 
 # === Docker build files (entrypoints, configs) ===
 !docker
@@ -26,16 +35,7 @@
 !docker/images/runners
 !docker/images/runners/n8n-task-runners.json
 
-# === benchmark image (packages/@n8n/benchmark/Dockerfile) ===
-!package.json
-!pnpm-lock.yaml
-!pnpm-workspace.yaml
-!patches
-!patches/**
-!scripts
-!scripts/**
-!packages/@n8n/benchmark
-!packages/@n8n/benchmark/**
-!packages/@n8n/typescript-config
-!packages/@n8n/typescript-config/**
+# Exclude unnecessary large directories
+node_modules
+.git
 
